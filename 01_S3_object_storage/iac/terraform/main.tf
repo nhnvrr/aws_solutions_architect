@@ -5,6 +5,7 @@ terraform {
       version = "6.28.0"
     }
   }
+
 }
 
 provider "aws" {
@@ -13,10 +14,18 @@ provider "aws" {
 }
 
 resource "aws_s3_bucket" "default" {
-  bucket = "my-tf-test-bucket"
+  bucket = "my-tf-test-bucket-nhnvrr"
 
   tags = {
     Name        = "My bucket"
     Environment = "Dev"
   }
+}
+
+resource "aws_s3_object" "object" {
+  bucket = aws_s3_bucket.default.id
+  key    = "myfile.txt"
+  source = "myfile.txt"
+
+  etag = filemd5("myfile.txt")
 }
