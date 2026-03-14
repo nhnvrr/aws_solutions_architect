@@ -1,4 +1,5 @@
 terraform {
+
   required_providers {
     aws = {
       source  = "hashicorp/aws"
@@ -6,6 +7,7 @@ terraform {
     }
   }
 
+  required_version = "~> 1.1.9"
 }
 
 provider "aws" {
@@ -14,12 +16,12 @@ provider "aws" {
 }
 
 resource "aws_s3_bucket" "default" {
-  bucket = "my-tf-test-bucket-nhnvrr"
+  # bucket = "my-tf-test-bucket-nhnvrr"
 
-  tags = {
-    Name        = "My bucket"
-    Environment = "Dev"
-  }
+  # tags = {
+  #   Name        = "My bucket"
+  #   Environment = "Dev"
+  # }
 }
 
 resource "aws_s3_object" "object" {

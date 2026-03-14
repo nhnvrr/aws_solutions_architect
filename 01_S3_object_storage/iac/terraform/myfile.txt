@@ -1,1 +1,10 @@
+Hello world!
+
 Example with etag
+
+command
+terraform plan
+terraform apply
+terraform destroy
+
+
